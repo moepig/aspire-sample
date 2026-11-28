@@ -6,7 +6,6 @@ namespace Web.Tests;
 
 /// <summary>
 /// AppHost（=すべてのコンテナ）を1度だけ起動し、テスト全体で共有するフィクスチャ。
-/// Windows の WSL Containers で実行する。
 /// </summary>
 public sealed class AppHostFixture : IAsyncLifetime
 {

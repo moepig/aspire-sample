@@ -50,6 +50,8 @@ dotnet test SampleApp.slnx
 起動中に別の PowerShell で `& "$env:ProgramFiles\WSL\wslc.exe" ps` を実行すると、3 つのコンテナを確認できます。
 通常起動では MySQL のデータを WSL Containers の名前付きボリュームに保存します。統合テストでは一時ストレージを使います。
 
+GitHub Actions の手動ワークフロー `Tests` は、Ubuntu ランナーの Docker Engine で同じ統合テストを実行します。
+
 ## 動作確認（起動後）
 
 ダッシュボードに表示される `web` の URL に対して:
