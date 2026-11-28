@@ -35,7 +35,7 @@ var sqsEndpoint = elasticmq.GetEndpoint("sqs");
 // ---------------------------------------------------------------------------
 
 // Web : Minimal API。MySQL / Valkey / ElasticMQ すべてに読み書きする。
-builder.AddProject<Projects.Web>("web")
+builder.AddDotnetProject("web", "../Web/Web.csproj")
     .WithReference(todoDb).WaitFor(todoDb)
     .WithReference(valkey).WaitFor(valkey)
     .WithEnvironment("Sqs__ServiceUrl", sqsEndpoint)
@@ -44,7 +44,7 @@ builder.AddProject<Projects.Web>("web")
     .WithExternalHttpEndpoints();
 
 // Worker : ElasticMQ のキューを定期的にポーリングしてメッセージを取得・削除する。
-builder.AddProject<Projects.Worker>("worker")
+builder.AddDotnetProject("worker", "../Worker/Worker.csproj")
     .WithReference(todoDb).WaitFor(todoDb)
     .WithEnvironment("Sqs__ServiceUrl", sqsEndpoint)
     .WithEnvironment("Sqs__QueueName", queueName)

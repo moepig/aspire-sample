@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.4.2">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -9,13 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.MySql" Version="13.4.2" />
-    <PackageReference Include="Aspire.Hosting.Valkey" Version="13.4.2" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Web\Web.csproj" />
-    <ProjectReference Include="..\Worker\Worker.csproj" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.MySql" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Valkey" Version="17.0.0" />
   </ItemGroup>
 
 </Project>

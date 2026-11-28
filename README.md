@@ -1,6 +1,6 @@
 # SampleApp — .NET Aspire 参考アプリ
 
-.NET 10 / .NET Aspire を使い、MySQL・Valkey・ElasticMQ をコンテナで起動して
+.NET 10 / Aspire 17 を使い、MySQL・Valkey・ElasticMQ を Windows の WSL Containers（`wslc`）で起動して
 読み書きする最小構成のサンプルです。
 
 ## 構成
@@ -30,15 +30,25 @@ Worker          ──▶ ElasticMQ を5秒間隔でポーリングし、受信�
 
 ## 実行
 
-前提: .NET 10 SDK、Docker
+Windows の PowerShell で実行します。.NET 10 SDK と WSL 3.0.3 以降が必要です。Docker Desktop は不要です。
 
-```bash
+```powershell
+# 初回準備（WSL が古い場合）
+wsl --update
+
+# WSL Containers の起動確認
+$env:Path = "$env:ProgramFiles\WSL;$env:Path"
+wslc info
+
 # Aspire ダッシュボード付きで全体を起動
 dotnet run --project src/SampleApp.AppHost
 
-# テスト（Docker でコンテナが起動します）
+# Ctrl+C でアプリを停止してから統合テストを実行
 dotnet test SampleApp.slnx
 ```
+
+起動中に別の PowerShell で `& "$env:ProgramFiles\WSL\wslc.exe" ps` を実行すると、3 つのコンテナを確認できます。
+通常起動では MySQL のデータを WSL Containers の名前付きボリュームに保存します。統合テストでは一時ストレージを使います。
 
 ## 動作確認（起動後）
 

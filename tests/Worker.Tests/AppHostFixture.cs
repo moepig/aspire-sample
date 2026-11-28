@@ -6,7 +6,7 @@ namespace Worker.Tests;
 
 /// <summary>
 /// AppHost（=すべてのコンテナ）を1度だけ起動し、テスト全体で共有するフィクスチャ。
-/// 実行には Docker が必要。
+/// Windows の WSL Containers で実行する。
 /// </summary>
 public sealed class AppHostFixture : IAsyncLifetime
 {

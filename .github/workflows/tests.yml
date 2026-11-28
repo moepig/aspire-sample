@@ -21,7 +21,7 @@ env:
 jobs:
   test:
     name: Build & integration tests
-    runs-on: ubuntu-latest
+    runs-on: windows-2025
     # Aspire のコンテナ起動 + イメージ pull を含むので余裕を持たせる
     timeout-minutes: 30
 
@@ -33,6 +33,24 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "10.0.x"
+
+      - name: Set up WSL Containers
+        shell: pwsh
+        run: |
+          wsl --update --web-download
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $wslDirectory = Join-Path $env:ProgramFiles WSL
+          $wslDirectory >> $env:GITHUB_PATH
+          & "$wslDirectory\wslc.exe" info
+
+      - name: Trust the Aspire development certificate on the runner
+        shell: pwsh
+        run: |
+          $cert = Join-Path $env:RUNNER_TEMP aspire-dev-cert.pem
+          dotnet dev-certs https --export-path $cert --format PEM
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Import-Certificate -FilePath $cert -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+          dotnet dev-certs https --check --trust
 
       - name: Restore
         run: dotnet restore SampleApp.slnx
